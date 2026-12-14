@@ -21,7 +21,7 @@ import (
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/propagation"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 	"go.opentelemetry.io/otel/trace"
 
 	"github.com/pj-hoakari/jetstream-http-push/internal/infra/httpapi"
@@ -189,7 +189,7 @@ func deliverTo(client *http.Client, sub Subscription) message.NoPublishHandlerFu
 		ctx, span := otel.Tracer(tracerName).Start(parent, "process "+sub.Topic,
 			trace.WithSpanKind(trace.SpanKindConsumer),
 			trace.WithAttributes(
-				semconv.MessagingSystemKey.String("nats"),
+				semconv.MessagingSystemNameKey.String("nats"),
 				semconv.MessagingOperationTypeProcess,
 				semconv.MessagingDestinationName(sub.Topic),
 				semconv.MessagingConsumerGroupName(sub.Name),
