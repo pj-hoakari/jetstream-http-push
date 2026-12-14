@@ -253,7 +253,7 @@ func TestDeliveryTracing(t *testing.T) {
 
 		attrs := attribute.NewSet(span.Attributes()...)
 		for key, want := range map[attribute.Key]string{
-			"messaging.system":              "nats",
+			"messaging.system.name":         "nats",
 			"messaging.operation.type":      "process",
 			"messaging.destination.name":    "guest-status",
 			"messaging.consumer.group.name": "guest-status-push",
