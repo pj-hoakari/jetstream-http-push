@@ -1,6 +1,6 @@
 module github.com/pj-hoakari/jetstream-http-push
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/ThreeDotsLabs/watermill v1.5.3
